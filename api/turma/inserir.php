@@ -1,0 +1,26 @@
+<?php
+
+header("Content-Type: application/json");
+
+require_once("../../config/conexao.php");
+require_once("../../classes/turma.php");
+
+$conexao = new Conexao();
+
+$turma = new Turma($conexao);
+
+/*
+Receberemos os dados enviados pelo cliente.
+Na próxima seção aprenderemos como esses dados são obtidos.
+*/
+
+$dados = json_decode(file_get_contents("php://input"), true);
+
+$resultado = $turma->cadastrar(
+    $dados["nome_turma"],
+    $dados["serie"],
+    $dados["ano_letivo"],
+    $dados["id_professor"]    
+);
+
+echo json_encode($resultado);

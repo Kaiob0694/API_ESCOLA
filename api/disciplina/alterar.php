@@ -17,7 +17,7 @@ Na próxima seção aprenderemos como esses dados são obtidos.
 $dados = json_decode(file_get_contents("php://input"), true);
 
 $resultado = $disciplina->editar(
-    $dados["id"],
+    $dados["id_disciplina"],
     $dados["nome_disciplina"],
     $dados["carga_horaria"],
     $dados["id_professor"],
